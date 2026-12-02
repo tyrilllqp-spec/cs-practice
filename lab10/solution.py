@@ -33,3 +33,29 @@ def matrix_vector_product(matrix: list[list[float]], vector: list[float]) -> lis
     table = np.asarray(matrix, dtype=float)
     values = np.asarray(vector, dtype=float)
     return (table @ values).tolist()
+
+
+def matrix_multiply(left: list[list[float]], right: list[list[float]]) -> list[list[float]]:
+    first = np.asarray(left, dtype=float)
+    second = np.asarray(right, dtype=float)
+    return (first @ second).tolist()
+
+
+def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
+    return np.asarray(matrix, dtype=float).T.tolist()
+
+
+def solve_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
+    table = np.asarray(matrix, dtype=float)
+    values = np.asarray(vector, dtype=float)
+    return np.linalg.solve(table, values).round(6).tolist()
+
+
+def tensor_channel_mean(tensor: list) -> list:
+    data = np.asarray(tensor, dtype=float)
+    return data.mean(axis=-1).tolist()
+
+
+def point_distance(first: list[float], second: list[float]) -> float:
+    difference = np.asarray(first, dtype=float) - np.asarray(second, dtype=float)
+    return round(float(np.linalg.norm(difference)), 6)
